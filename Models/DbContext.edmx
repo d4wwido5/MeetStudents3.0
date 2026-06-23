@@ -1,0 +1,689 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MeetsDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="MS$Event Comments">
+          <Key>
+            <PropertyRef Name="Comment Id" />
+          </Key>
+          <Property Name="Comment Id" Type="int" Nullable="false" />
+          <Property Name="Event Id" Type="int" Nullable="false" />
+          <Property Name="Comment" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="User Id" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Event Header">
+          <Key>
+            <PropertyRef Name="Event ID" />
+          </Key>
+          <Property Name="Event ID" Type="int" Nullable="false" />
+          <Property Name="Type" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Event Date" Type="datetime" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Post Code" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Location" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Payment Amount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Payment Term" Type="datetime" Nullable="false" />
+          <Property Name="Has Payment" Type="bit" Nullable="false" />
+          <Property Name="Created By ID" Type="int" Nullable="false" />
+          <Property Name="Created Date" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Event Line">
+          <Key>
+            <PropertyRef Name="Event ID" />
+            <PropertyRef Name="Line No_" />
+          </Key>
+          <Property Name="Event ID" Type="int" Nullable="false" />
+          <Property Name="Line No_" Type="int" Nullable="false" />
+          <Property Name="Type" Type="int" Nullable="false" />
+          <Property Name="User ID" Type="int" Nullable="false" />
+          <Property Name="User Type" Type="tinyint" Nullable="false" />
+          <Property Name="User Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="User Surname" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Payment No_" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Payment Status" Type="tinyint" Nullable="false" />
+          <Property Name="Payment ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Join Date" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Friends">
+          <Key>
+            <PropertyRef Name="FriendID" />
+          </Key>
+          <Property Name="FriendID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="FriendUserID" Type="int" Nullable="false" />
+          <Property Name="Status" Type="tinyint" Nullable="false" />
+          <Property Name="RequestDate" Type="datetime" Nullable="false" />
+          <Property Name="AcceptedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Message">
+          <Key>
+            <PropertyRef Name="MessageID" />
+          </Key>
+          <Property Name="MessageID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SenderID" Type="int" Nullable="false" />
+          <Property Name="ReceiverID" Type="int" Nullable="false" />
+          <Property Name="MessageText" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="SentDateTime" Type="datetime" Nullable="false" />
+          <Property Name="IsRead" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Payments">
+          <Key>
+            <PropertyRef Name="Payment ID" />
+          </Key>
+          <Property Name="Payment ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Event ID" Type="int" Nullable="false" />
+          <Property Name="User ID" Type="int" Nullable="false" />
+          <Property Name="Payment Amount" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Payment Date" Type="datetime" Nullable="false" />
+          <Property Name="Payment Status" Type="bit" Nullable="false" />
+          <Property Name="Payment Method" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$User_Settings">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="int" Nullable="false" />
+          <Property Name="EmailNotifications" Type="bit" Nullable="false" />
+          <Property Name="EventWarnings" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Users">
+          <Key>
+            <PropertyRef Name="User ID" />
+          </Key>
+          <Property Name="User ID" Type="int" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Post Code" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="University" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="University CIty" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="University Post Code" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Hobby" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Phone" Type="decimal" Precision="32" Scale="0" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS$Users Details">
+          <Key>
+            <PropertyRef Name="User ID" />
+          </Key>
+          <Property Name="User ID" Type="int" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_MS$EventLine_MS$EventHeader">
+          <End Role="MS$Event Header" Type="Self.MS$Event Header" Multiplicity="1" />
+          <End Role="MS$Event Line" Type="Self.MS$Event Line" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Event Header">
+              <PropertyRef Name="Event ID" />
+            </Principal>
+            <Dependent Role="MS$Event Line">
+              <PropertyRef Name="Event ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$EventLine_MS$Users">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1" />
+          <End Role="MS$Event Line" Type="Self.MS$Event Line" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$Event Line">
+              <PropertyRef Name="User ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$Friends_FriendUserID">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1" />
+          <End Role="MS$Friends" Type="Self.MS$Friends" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$Friends">
+              <PropertyRef Name="FriendUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$Friends_UserID">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="MS$Friends" Type="Self.MS$Friends" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$Friends">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$Payments_MS$Payments">
+          <End Role="MS$Payments" Type="Self.MS$Payments" Multiplicity="1" />
+          <End Role="MS$Payments1" Type="Self.MS$Payments" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Payments">
+              <PropertyRef Name="Payment ID" />
+            </Principal>
+            <Dependent Role="MS$Payments1">
+              <PropertyRef Name="Payment ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$Payments_MS$Users">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1" />
+          <End Role="MS$Payments" Type="Self.MS$Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$Payments">
+              <PropertyRef Name="User ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS$UsersDetails_MS$Users">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1" />
+          <End Role="MS$Users Details" Type="Self.MS$Users Details" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$Users Details">
+              <PropertyRef Name="User ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User_Settings_User">
+          <End Role="MS$Users" Type="Self.MS$Users" Multiplicity="1" />
+          <End Role="MS$User_Settings" Type="Self.MS$User_Settings" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS$Users">
+              <PropertyRef Name="User ID" />
+            </Principal>
+            <Dependent Role="MS$User_Settings">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MeetsDBModelStoreContainer">
+          <EntitySet Name="MS$Event Comments" EntityType="Self.MS$Event Comments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Event Header" EntityType="Self.MS$Event Header" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Event Line" EntityType="Self.MS$Event Line" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Friends" EntityType="Self.MS$Friends" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Message" EntityType="Self.MS$Message" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Payments" EntityType="Self.MS$Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$User_Settings" EntityType="Self.MS$User_Settings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Users" EntityType="Self.MS$Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MS$Users Details" EntityType="Self.MS$Users Details" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_MS$EventLine_MS$EventHeader" Association="Self.FK_MS$EventLine_MS$EventHeader">
+            <End Role="MS$Event Header" EntitySet="MS$Event Header" />
+            <End Role="MS$Event Line" EntitySet="MS$Event Line" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$EventLine_MS$Users" Association="Self.FK_MS$EventLine_MS$Users">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$Event Line" EntitySet="MS$Event Line" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$Friends_FriendUserID" Association="Self.FK_MS$Friends_FriendUserID">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$Friends" EntitySet="MS$Friends" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$Friends_UserID" Association="Self.FK_MS$Friends_UserID">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$Friends" EntitySet="MS$Friends" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$Payments_MS$Payments" Association="Self.FK_MS$Payments_MS$Payments">
+            <End Role="MS$Payments" EntitySet="MS$Payments" />
+            <End Role="MS$Payments1" EntitySet="MS$Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$Payments_MS$Users" Association="Self.FK_MS$Payments_MS$Users">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$Payments" EntitySet="MS$Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS$UsersDetails_MS$Users" Association="Self.FK_MS$UsersDetails_MS$Users">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$Users Details" EntitySet="MS$Users Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User_Settings_User" Association="Self.FK_User_Settings_User">
+            <End Role="MS$Users" EntitySet="MS$Users" />
+            <End Role="MS$User_Settings" EntitySet="MS$User_Settings" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MeetsDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="MeetsDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="MS_Users" EntityType="MeetsDBModel.MS_Users" />
+          <EntitySet Name="MS_Users_Details" EntityType="MeetsDBModel.MS_Users_Details" />
+          <AssociationSet Name="FK_MS_UsersDetails_MS_Users" Association="MeetsDBModel.FK_MS_UsersDetails_MS_Users">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_Users_Details" EntitySet="MS_Users_Details" />
+          </AssociationSet>
+          <EntitySet Name="MS_Payments" EntityType="MeetsDBModel.MS_Payments" />
+          <AssociationSet Name="FK_MS_Payments_MS_Payments" Association="MeetsDBModel.FK_MS_Payments_MS_Payments">
+            <End Role="MS_Payments" EntitySet="MS_Payments" />
+            <End Role="MS_Payments1" EntitySet="MS_Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS_Payments_MS_Users" Association="MeetsDBModel.FK_MS_Payments_MS_Users">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_Payments" EntitySet="MS_Payments" />
+          </AssociationSet>
+          <EntitySet Name="MS_Event_Comments" EntityType="MeetsDBModel.MS_Event_Comments" />
+          <EntitySet Name="MS_Event_Line" EntityType="MeetsDBModel.MS_Event_Line" />
+          <AssociationSet Name="FK_MS_EventLine_MS_Users" Association="MeetsDBModel.FK_MS_EventLine_MS_Users">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_Event_Line" EntitySet="MS_Event_Line" />
+          </AssociationSet>
+          <EntitySet Name="MS_Message" EntityType="MeetsDBModel.MS_Message" />
+          <EntitySet Name="MS_Friends" EntityType="MeetsDBModel.MS_Friends" />
+          <AssociationSet Name="FK_MS_Friends_FriendUserID" Association="MeetsDBModel.FK_MS_Friends_FriendUserID">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_Friends" EntitySet="MS_Friends" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MS_Friends_UserID" Association="MeetsDBModel.FK_MS_Friends_UserID">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_Friends" EntitySet="MS_Friends" />
+          </AssociationSet>
+          <EntitySet Name="MS_Event_Header" EntityType="MeetsDBModel.MS_Event_Header" />
+          <AssociationSet Name="FK_MS_EventLine_MS_EventHeader" Association="MeetsDBModel.FK_MS_EventLine_MS_EventHeader">
+            <End Role="MS_Event_Header" EntitySet="MS_Event_Header" />
+            <End Role="MS_Event_Line" EntitySet="MS_Event_Line" />
+          </AssociationSet>
+          <EntitySet Name="MS_User_Settings" EntityType="MeetsDBModel.MS_User_Settings" />
+          <AssociationSet Name="FK_User_Settings_User" Association="MeetsDBModel.FK_User_Settings_User">
+            <End Role="MS_Users" EntitySet="MS_Users" />
+            <End Role="MS_User_Settings" EntitySet="MS_User_Settings" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="MS_Users">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="Int32" Nullable="false" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Surname" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Post_Code" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="University" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="University_CIty" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="University_Post_Code" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="Hobby" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="Decimal" Nullable="false" Precision="32" Scale="0" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MS_Users_Details" Relationship="MeetsDBModel.FK_MS_UsersDetails_MS_Users" FromRole="MS_Users" ToRole="MS_Users_Details" />
+          <NavigationProperty Name="MS_Payments" Relationship="MeetsDBModel.FK_MS_Payments_MS_Users" FromRole="MS_Users" ToRole="MS_Payments" />
+          <NavigationProperty Name="MS_Event_Line" Relationship="MeetsDBModel.FK_MS_EventLine_MS_Users" FromRole="MS_Users" ToRole="MS_Event_Line" />
+          <NavigationProperty Name="MS_Friends" Relationship="MeetsDBModel.FK_MS_Friends_FriendUserID" FromRole="MS_Users" ToRole="MS_Friends" />
+          <NavigationProperty Name="MS_Friends1" Relationship="MeetsDBModel.FK_MS_Friends_UserID" FromRole="MS_Users" ToRole="MS_Friends" />
+          <NavigationProperty Name="MS_User_Settings" Relationship="MeetsDBModel.FK_User_Settings_User" FromRole="MS_Users" ToRole="MS_User_Settings" />
+        </EntityType>
+        <EntityType Name="MS_Users_Details">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="Int32" Nullable="false" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MS_Users" Relationship="MeetsDBModel.FK_MS_UsersDetails_MS_Users" FromRole="MS_Users_Details" ToRole="MS_Users" />
+        </EntityType>
+        <Association Name="FK_MS_UsersDetails_MS_Users">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Users_Details" Role="MS_Users_Details" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_Users_Details">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MS_Payments">
+          <Key>
+            <PropertyRef Name="Payment_ID" />
+          </Key>
+          <Property Name="Payment_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Event_ID" Type="Int32" Nullable="false" />
+          <Property Name="User_ID" Type="Int32" Nullable="false" />
+          <Property Name="Payment_Amount" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Payment_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Payment_Status" Type="Boolean" Nullable="false" />
+          <Property Name="Payment_Method" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="MS_Payments1" Relationship="MeetsDBModel.FK_MS_Payments_MS_Payments" FromRole="MS_Payments" ToRole="MS_Payments1" />
+          <NavigationProperty Name="MS_Payments2" Relationship="MeetsDBModel.FK_MS_Payments_MS_Payments" FromRole="MS_Payments1" ToRole="MS_Payments" />
+          <NavigationProperty Name="MS_Users" Relationship="MeetsDBModel.FK_MS_Payments_MS_Users" FromRole="MS_Payments" ToRole="MS_Users" />
+        </EntityType>
+        <Association Name="FK_MS_Payments_MS_Payments">
+          <End Type="MeetsDBModel.MS_Payments" Role="MS_Payments" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Payments" Role="MS_Payments1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Payments">
+              <PropertyRef Name="Payment_ID" />
+            </Principal>
+            <Dependent Role="MS_Payments1">
+              <PropertyRef Name="Payment_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS_Payments_MS_Users">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Payments" Role="MS_Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_Payments">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MS_Event_Comments">
+          <Key>
+            <PropertyRef Name="Comment_Id" />
+          </Key>
+          <Property Name="Comment_Id" Type="Int32" Nullable="false" />
+          <Property Name="Event_Id" Type="Int32" Nullable="false" />
+          <Property Name="Comment" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="User_Id" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="MS_Event_Line">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+            <PropertyRef Name="Line_No_" />
+          </Key>
+          <Property Name="Event_ID" Type="Int32" Nullable="false" />
+          <Property Name="Line_No_" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="Int32" Nullable="false" />
+          <Property Name="User_ID" Type="Int32" Nullable="false" />
+          <Property Name="User_Type" Type="Byte" Nullable="false" />
+          <Property Name="User_Name" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="User_Surname" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Payment_No_" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Payment_Status" Type="Byte" Nullable="false" />
+          <Property Name="Payment_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Join_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="MS_Users" Relationship="MeetsDBModel.FK_MS_EventLine_MS_Users" FromRole="MS_Event_Line" ToRole="MS_Users" />
+          <NavigationProperty Name="MS_Event_Header" Relationship="MeetsDBModel.FK_MS_EventLine_MS_EventHeader" FromRole="MS_Event_Line" ToRole="MS_Event_Header" />
+        </EntityType>
+        <Association Name="FK_MS_EventLine_MS_Users">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Event_Line" Role="MS_Event_Line" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_Event_Line">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MS_Message">
+          <Key>
+            <PropertyRef Name="MessageID" />
+          </Key>
+          <Property Name="MessageID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SenderID" Type="Int32" Nullable="false" />
+          <Property Name="ReceiverID" Type="Int32" Nullable="false" />
+          <Property Name="MessageText" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SentDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsRead" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MS_Friends">
+          <Key>
+            <PropertyRef Name="FriendID" />
+          </Key>
+          <Property Name="FriendID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="FriendUserID" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="Byte" Nullable="false" />
+          <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AcceptedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="MS_Users" Relationship="MeetsDBModel.FK_MS_Friends_FriendUserID" FromRole="MS_Friends" ToRole="MS_Users" />
+          <NavigationProperty Name="MS_Users1" Relationship="MeetsDBModel.FK_MS_Friends_UserID" FromRole="MS_Friends" ToRole="MS_Users" />
+        </EntityType>
+        <Association Name="FK_MS_Friends_FriendUserID">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Friends" Role="MS_Friends" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_Friends">
+              <PropertyRef Name="FriendUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MS_Friends_UserID">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MeetsDBModel.MS_Friends" Role="MS_Friends" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_Friends">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MS_Event_Header">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+          </Key>
+          <Property Name="Event_ID" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Event_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="City" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Post_Code" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Payment_Amount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="Payment_Term" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Has_Payment" Type="Boolean" Nullable="false" />
+          <Property Name="Created_By_ID" Type="Int32" Nullable="false" />
+          <Property Name="Created_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="MS_Event_Line" Relationship="MeetsDBModel.FK_MS_EventLine_MS_EventHeader" FromRole="MS_Event_Header" ToRole="MS_Event_Line" />
+        </EntityType>
+        <Association Name="FK_MS_EventLine_MS_EventHeader">
+          <End Type="MeetsDBModel.MS_Event_Header" Role="MS_Event_Header" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_Event_Line" Role="MS_Event_Line" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Event_Header">
+              <PropertyRef Name="Event_ID" />
+            </Principal>
+            <Dependent Role="MS_Event_Line">
+              <PropertyRef Name="Event_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MS_User_Settings">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="Int32" Nullable="false" />
+          <Property Name="EmailNotifications" Type="Boolean" Nullable="false" />
+          <Property Name="EventWarnings" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" Nullable="false" />
+          <NavigationProperty Name="MS_Users" Relationship="MeetsDBModel.FK_User_Settings_User" FromRole="MS_User_Settings" ToRole="MS_Users" />
+        </EntityType>
+        <Association Name="FK_User_Settings_User">
+          <End Type="MeetsDBModel.MS_Users" Role="MS_Users" Multiplicity="1" />
+          <End Type="MeetsDBModel.MS_User_Settings" Role="MS_User_Settings" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="MS_Users">
+              <PropertyRef Name="User_ID" />
+            </Principal>
+            <Dependent Role="MS_User_Settings">
+              <PropertyRef Name="User_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MeetsDBModelStoreContainer" CdmEntityContainer="MeetsDBEntities">
+          <EntitySetMapping Name="MS_Users">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Users">
+              <MappingFragment StoreEntitySet="MS$Users">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Hobby" ColumnName="Hobby" />
+                <ScalarProperty Name="University_Post_Code" ColumnName="University Post Code" />
+                <ScalarProperty Name="University_CIty" ColumnName="University CIty" />
+                <ScalarProperty Name="University" ColumnName="University" />
+                <ScalarProperty Name="Post_Code" ColumnName="Post Code" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="User_ID" ColumnName="User ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Users_Details">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Users_Details">
+              <MappingFragment StoreEntitySet="MS$Users Details">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="User_ID" ColumnName="User ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Payments">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Payments">
+              <MappingFragment StoreEntitySet="MS$Payments">
+                <ScalarProperty Name="Payment_Method" ColumnName="Payment Method" />
+                <ScalarProperty Name="Payment_Status" ColumnName="Payment Status" />
+                <ScalarProperty Name="Payment_Date" ColumnName="Payment Date" />
+                <ScalarProperty Name="Payment_Amount" ColumnName="Payment Amount" />
+                <ScalarProperty Name="User_ID" ColumnName="User ID" />
+                <ScalarProperty Name="Event_ID" ColumnName="Event ID" />
+                <ScalarProperty Name="Payment_ID" ColumnName="Payment ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Event_Comments">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Event_Comments">
+              <MappingFragment StoreEntitySet="MS$Event Comments">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="User_Id" ColumnName="User Id" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="Event_Id" ColumnName="Event Id" />
+                <ScalarProperty Name="Comment_Id" ColumnName="Comment Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Event_Line">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Event_Line">
+              <MappingFragment StoreEntitySet="MS$Event Line">
+                <ScalarProperty Name="Join_Date" ColumnName="Join Date" />
+                <ScalarProperty Name="Payment_ID" ColumnName="Payment ID" />
+                <ScalarProperty Name="Payment_Status" ColumnName="Payment Status" />
+                <ScalarProperty Name="Payment_No_" ColumnName="Payment No_" />
+                <ScalarProperty Name="User_Surname" ColumnName="User Surname" />
+                <ScalarProperty Name="User_Name" ColumnName="User Name" />
+                <ScalarProperty Name="User_Type" ColumnName="User Type" />
+                <ScalarProperty Name="User_ID" ColumnName="User ID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Line_No_" ColumnName="Line No_" />
+                <ScalarProperty Name="Event_ID" ColumnName="Event ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Message">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Message">
+              <MappingFragment StoreEntitySet="MS$Message">
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="SentDateTime" ColumnName="SentDateTime" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="ReceiverID" ColumnName="ReceiverID" />
+                <ScalarProperty Name="SenderID" ColumnName="SenderID" />
+                <ScalarProperty Name="MessageID" ColumnName="MessageID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Friends">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Friends">
+              <MappingFragment StoreEntitySet="MS$Friends">
+                <ScalarProperty Name="AcceptedDate" ColumnName="AcceptedDate" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="FriendUserID" ColumnName="FriendUserID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="FriendID" ColumnName="FriendID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_Event_Header">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_Event_Header">
+              <MappingFragment StoreEntitySet="MS$Event Header">
+                <ScalarProperty Name="Created_Date" ColumnName="Created Date" />
+                <ScalarProperty Name="Created_By_ID" ColumnName="Created By ID" />
+                <ScalarProperty Name="Has_Payment" ColumnName="Has Payment" />
+                <ScalarProperty Name="Payment_Term" ColumnName="Payment Term" />
+                <ScalarProperty Name="Payment_Amount" ColumnName="Payment Amount" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="Post_Code" ColumnName="Post Code" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Event_Date" ColumnName="Event Date" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Event_ID" ColumnName="Event ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MS_User_Settings">
+            <EntityTypeMapping TypeName="MeetsDBModel.MS_User_Settings">
+              <MappingFragment StoreEntitySet="MS$User_Settings">
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="EventWarnings" ColumnName="EventWarnings" />
+                <ScalarProperty Name="EmailNotifications" ColumnName="EmailNotifications" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

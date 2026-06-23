@@ -1,0 +1,20 @@
+﻿# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# NuGet
+packages/
+
+# Node
+node_modules/
+
+# Secrets
+Web.config.local
+
+# Logs
+*.log

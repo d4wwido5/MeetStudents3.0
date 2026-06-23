@@ -1,0 +1,224 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="MeetStudents3._0.SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+    
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="Images/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="Images/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="shortcut icon" href="Images/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- SignalR jQuery Plugin -->
+    <script src="/Scripts/jquery.signalR-2.4.3.js"></script>
+    
+    <!-- SignalR hubs (generowany automatycznie przez SignalR) -->
+    <script src="/signalr/hubs"></script>
+    <!-- Skrypty Bootstrap, Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <title></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <script type="text/javascript">
+
+        function showDropdown(element) {
+            let dropdown = new bootstrap.Dropdown(element.querySelector('.dropdown-toggle'));
+            dropdown.show();
+        }
+
+        function hideDropdown(element) {
+            let dropdown = new bootstrap.Dropdown(element.querySelector('.dropdown-toggle'));
+            dropdown.hide();
+        }
+
+        let hasUpdatedNotification = false;
+
+        $(function () {
+            var chat = $.connection.messageHub;
+            var processedMessages = new Set();
+
+            chat.client.newMessageNotification = function (messages) {
+                console.log("Received new messages: ", messages);
+
+                var notificationBadge = $('#notification-badge');
+                var currentCount = parseInt(notificationBadge.text()) || 0;
+                var receiver = $('#SelectedUserIDHidden').val();
+
+                messages.forEach(function (message) {
+                    if (!processedMessages.has(message.MessageId)) {
+                        processedMessages.add(message.MessageId);
+                        currentCount += 1;
+                    }
+                    else {
+                        chat.server.markMessagesAsRead(message.SenderId, message.ReceiverId)
+                            .done(function () {
+                                console.log("Wiadomości oznaczone jako odczytane.");
+                            })
+                            .fail(function (error) {
+                                console.error("Błąd podczas oznaczania wiadomości jako odczytane:", error);
+                            });
+                    }
+                });
+
+                notificationBadge.text(currentCount);
+                if (currentCount > 0) {
+                    notificationBadge.show();
+                }
+            };
+            // Funkcja wywoływana przez SignalR po odebraniu nowej wiadomości
+            chat.client.receiveMessage = function (message) {
+                // Debugging log
+                console.log("Received message: ", message);
+                var receiver = $('#SelectedUserIDHidden').val();
+                var receiverId = receiver.split(',');
+                var currentReceiverId = receiverId[receiverId.length - 1];
+                console.log("SelectedUserIDHidden value (currentReceiverId): ", currentReceiverId);
+
+                if (message.SenderId == currentReceiverId || message.ReceiverId == currentReceiverId) {
+                    console.log("Message matches the current receiver. Adding to chat.");
+                    // Dodaj nową wiadomość do kontenera wiadomości
+                    var messagesContainer = $('#messagesContainer');
+                    var newMessageHtml = `
+                             <div class="message">
+                                 <span class="sender">${message.SenderName}:</span>
+                                 <span>${message.MessageText}</span>
+                                 <span class="datetime" style="float:right;">${new Date(message.SentDateTime).toLocaleString()}</span>
+                             </div>`;
+                    $(newMessageHtml).appendTo('#messagesContainer');
+
+                    scrollToBottom(); // Przewiń na dół, aby pokazać nową wiadomość
+
+                    if (message.SenderId == receiver && <%= Session["UserID"] %> == message.ReceiverId) {
+                        chat.server.markMessagesAsRead(message.ReceiverId, message.SenderId)
+                            .done(function () {
+                                console.log("Wiadomości oznaczone jako odczytane.");
+                            })
+                            .fail(function (error) {
+                                console.error("Błąd podczas oznaczania wiadomości jako odczytane:", error);
+                            });
+                    }
+                } else {
+                    console.log("Message does not match the current receiver. Skipping.");
+                    const chatItem = document.querySelector(`[data-userid='${message.SenderId}']`);
+                    if (chatItem) {
+                        chatItem.classList.add('unread-chat');
+                    } else {
+                        console.warn(`Nie znaleziono czatu dla userID: ${message.senderId}`);
+                    }
+                    
+                }
+            };
+
+            $.connection.hub.start()
+                .done(function () {
+                    console.log("SignalR connected.");
+                })
+                .fail(function (error) {
+                    console.error("SignalR connection failed: " + error);
+                });
+
+            $.connection.hub.disconnected(function () {
+                console.log("Disconnected from SignalR. Reconnecting in 5 seconds...");
+                setTimeout(function () {
+                    $.connection.hub.start()
+                        .done(function () {
+                            console.log("Reconnected to SignalR.");
+                        })
+                        .fail(function (error) {
+                            console.error("Reconnection failed: " + error);
+                        });
+                }, 5000);
+            });
+        });
+</script>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/Content/eventStyles.css" rel="stylesheet" /> 
+    
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+            <div class="container">
+                    <a class="navbar-brand" href="../Default.aspx">
+        <img src="~/Images/image.png" style="height: 40px; vertical-align: middle; margin-right: 8px;" runat="server">
+        MeetsStudents
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Views/EventsList">Eventy</a></li>
+                        <% if (Session["UserID"] != null) { %>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Views/FriendsList">Znajomi</a></li>
+                        <li class="nav-item"><div id="chat-button" style="position: relative;">
+    <a class="nav-link" runat="server" href="~/Views/Chat">Czaty</a>
+    <span id="notification-badge" style="display: none; position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; padding: 5px 8px; font-size: 0.8em;">0</span>
+</div></li>
+<% } %>
+                        <li class="nav-item dropdown ms-auto" runat="server" id="UserMenu" visible="false" 
+                            onmouseover="showDropdown(this)" onmouseout="hideDropdown(this)">
+                            <a href="#" class="nav-link dropdown-toggle" id="UserDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <asp:Label ID="UserNameLbl" runat="server"></asp:Label>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="UserDropdown">
+                                <li><a class="dropdown-item" runat="server" href="~/Views/MyProfile">Panel użytkownika</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/Views/UserSettings">Ustawienia</a></li>
+                                <li><hr class="dropdown-divider"/></li>
+                                <li><asp:LinkButton ID="LogoutButton" runat="server" CssClass="dropdown-item" OnClick="LogoutButton_Click">Wyloguj</asp:LinkButton></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item ms-auto" runat="server" id="LoginLink">
+                            <a class="nav-link" runat="server" href="~/Views/LogIn">Zaloguj</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+       <div class="container body-content">
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+    </asp:ContentPlaceHolder>
+</div>
+<footer class="footer-bar">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2024 MeetsStudents. Wszelkie prawa zastrzeżone.</p>
+            <a href="/Views/Regulamin.aspx" class="footer-link">Regulamin</a>
+    </div>
+</footer>
+</form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>
